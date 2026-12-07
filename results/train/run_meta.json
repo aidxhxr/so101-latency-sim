@@ -1,0 +1,23 @@
+{
+  "args": {
+    "repo_id": "local/so101_sim_pickplace",
+    "root": null,
+    "pretrained": "lerobot/smolvla_base",
+    "out": "outputs/smolvla_sim",
+    "steps": 10000,
+    "batch_size": 64,
+    "lr": 0.0001,
+    "min_lr": 2.5e-06,
+    "warmup": 1000,
+    "grad_clip": 10.0,
+    "save_every": 2000,
+    "num_workers": 12,
+    "seed": 1000
+  },
+  "episodes": 300,
+  "frames": 65663,
+  "trainable_params": 99880992,
+  "total_params": 450046176,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.11.0+cu130"
+}
