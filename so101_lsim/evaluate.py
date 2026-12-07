@@ -146,17 +146,23 @@ def run_async(sim, policy, seed, delay, replan, max_ticks, guidance, horizon, tr
     active = active_norm = None
     start = 0
     pending = None  # (arrival tick, raw chunk, normalized chunk, request tick)
-    for t in range(max_ticks):
-        if t % replan == 0:
-            prev = active_norm[t - start :] if guidance is not None and active is not None else None
-            raw, norm = policy(observe(sim), seed, k, guidance, prev, delay, horizon)
-            k += 1
-            pending = (t + delay, raw, norm, t)
+
+    def arrive(t):
+        nonlocal pending, active, active_norm, start
         if pending is not None and pending[0] <= t:
             if active is not None:
                 switches.append(t)
             _, active, active_norm, start = pending
             pending = None
+
+    for t in range(max_ticks):
+        arrive(t)  # a chunk due now takes over before the next request, which steers toward it
+        if t % replan == 0:
+            prev = active_norm[t - start :] if guidance is not None and active is not None else None
+            raw, norm = policy(observe(sim), seed, k, guidance, prev, delay, horizon)
+            k += 1
+            pending = (t + delay, raw, norm, t)
+            arrive(t)  # zero delay
         if active is not None and t - start < CHUNK:
             hold = active[t - start]
         sim.step(hold)

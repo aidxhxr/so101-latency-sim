@@ -33,6 +33,15 @@ def test_async_switches_to_the_new_chunk_at_its_arrival_index(sim):
     assert c[3] == pytest.approx(0.003) and np.allclose(c[:3], c[0])  # held still before the first chunk
 
 
+def test_a_chunk_due_when_the_next_request_goes_out_still_runs(sim):
+    policy, trace = Counter(), {}
+    run_async(sim, policy, 1_000_000, delay=10, replan=10, max_ticks=35, guidance="identity", horizon=10, trace=trace)
+    c = trace["commands"][:, 0]
+    assert trace["switches"] == [20, 30]
+    assert c[10] == pytest.approx(0.010) and c[20] == pytest.approx(1.010)
+    assert [x["prev"] for x in policy.calls] == [None, CHUNK - 10, CHUNK - 10, CHUNK - 10]
+
+
 def test_guided_requests_carry_the_unexecuted_remainder(sim):
     policy = Counter()
     run_async(sim, policy, 1_000_000, 4, 10, 30, guidance="identity", horizon=10)
