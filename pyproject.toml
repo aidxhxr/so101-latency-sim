@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "so101-latency-sim"
+version = "0.1.0"
+description = "Closed-loop SO-101 simulation benchmark: what inference delay and chunk switching do to a VLA's task success"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["mujoco>=3.3", "numpy", "pillow", "imageio"]
+
+[project.optional-dependencies]
+# training and evaluation: lerobot for the dataset and SmolVLA, smolvla-realtime for the engine
+policy = [
+  "torch>=2.5",
+  "lerobot[dataset,smolvla]>=0.6,<0.7",
+  "smolvla-rt @ git+https://github.com/aidxhxr/smolvla-realtime",
+]
+plots = ["matplotlib"]
+dev = ["pytest", "ruff", "torch>=2.5"]
+
+[tool.setuptools.packages.find]
+include = ["so101_lsim*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"so101_lsim/assets.py" = ["E501"]  # SHA-256 manifest
