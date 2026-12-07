@@ -23,5 +23,5 @@ def test_tables_pair_episodes_by_seed(tmp_path):
     ]
     (tmp_path / "closed_loop.json").write_text(json.dumps({"rows": rows, "summary": summary}))
     paired = paired_table(tmp_path)
-    assert "| 3 | async, RTC Jacobian-free (lerobot), horizon 10 vs async, naive switch | 2 | 0 |" in paired
+    assert paired.splitlines()[2].startswith("| 3 | 2 vs 0 (p 0.500) | - |")
     assert "**75%** (30–95)" in success_table(tmp_path)

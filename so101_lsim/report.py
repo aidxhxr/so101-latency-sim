@@ -96,15 +96,16 @@ def mcnemar_p(b: int, c: int) -> float:
 
 
 PAIRS = [
-    (("rtc-id", "10"), ("naive", None)),
-    (("rtc-vjp", "10"), ("naive", None)),
-    (("rtc-vjp", "10"), ("rtc-id", "10")),
-    (("naive", None), ("sync50", None)),
+    (("rtc-id", "10"), ("naive", None), "lerobot RTC vs naive"),
+    (("rtc-vjp", "10"), ("rtc-id", "10"), "VJP vs Jacobian-free RTC"),
+    (("rtc-id", "10"), ("sync", None), "lerobot RTC vs stop and wait every 12"),
+    (("naive", None), ("sync50", None), "naive async vs stop and wait every 50"),
 ]
 
 
 def paired_table(results: Path) -> str | None:
-    """Same seeds in every cell, so strategies can be compared episode by episode."""
+    """Same placements in every cell, so strategies can be compared episode by episode. Each cell gives the
+    episodes only A solved, only B solved, and the exact McNemar p-value."""
     path = results / "closed_loop.json"
     if not path.exists():
         return None
@@ -114,16 +115,46 @@ def paired_table(results: Path) -> str | None:
         by.setdefault((r["strategy"], r["horizon"], r["delay"]), {})[r["seed"]] = r["success"]
     out = []
     for d in sorted({r["delay"] for r in rows}):
-        for a, b in PAIRS:
+        line = [d]
+        for a, b, _ in PAIRS:
             ra, rb = by.get((*a, d)), by.get((*b, d))
             if not ra or not rb:
+                line.append("-")
                 continue
             seeds = sorted(set(ra) & set(rb))
             only_a = sum(ra[s] and not rb[s] for s in seeds)
             only_b = sum(rb[s] and not ra[s] for s in seeds)
-            out.append([d, f"{label(*a)} vs {label(*b)}", only_a, only_b, f"{mcnemar_p(only_a, only_b):.3f}"])
-    header = ["delay (ticks)", "A vs B", "A succeeds, B fails", "B succeeds, A fails", "McNemar p"]
-    return _table(header, out) if out else None
+            pv = mcnemar_p(only_a, only_b)
+            line.append(f"{only_a} vs {only_b} (p {'< 0.001' if pv < 0.001 else f'{pv:.3f}'})")
+        out.append(line)
+    return _table(["delay (ticks)"] + [name for _, _, name in PAIRS], out)
+
+
+def repeat_table(results: Path) -> str | None:
+    """Cells run a second time: GPU kernels are not bitwise deterministic and the closed loop amplifies the
+    difference, so this measures how much a cell moves between runs."""
+    path, reruns = results / "closed_loop.json", sorted((results / "repeat").glob("*.json"))
+    if not path.exists() or not reruns:
+        return None
+    key = lambda r: (r["strategy"], r["horizon"], r["delay"], r["seed"])  # noqa: E731
+    first = {key(r): r["success"] for r in json.loads(path.read_text())["rows"]}
+    out = []
+    for f in reruns:
+        rows = json.loads(f.read_text())["rows"]
+        a = [first[key(r)] for r in rows]
+        b = [r["success"] for r in rows]
+        r0 = rows[0]
+        out.append(
+            [
+                label(r0["strategy"], r0["horizon"]),
+                r0["delay"],
+                f"{100 * sum(a) / len(a):.0f}%",
+                f"{100 * sum(b) / len(b):.0f}%",
+                f"{sum(x != y for x, y in zip(a, b, strict=True))}/{len(rows)}",
+            ]
+        )
+    header = ["cell", "delay (ticks)", "first run", "second run", "episodes with a different outcome"]
+    return _table(header, out)
 
 
 SECTIONS = {
@@ -131,6 +162,7 @@ SECTIONS = {
     "time": time_table,
     "jump": jump_table,
     "paired": paired_table,
+    "repeat": repeat_table,
     "dataset": dataset_table,
 }
 
