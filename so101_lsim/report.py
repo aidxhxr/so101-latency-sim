@@ -80,7 +80,7 @@ def dataset_table(results: Path) -> str | None:
         ["expert success, clean execution", f"{sum(r['success'] for r in clean)}/{len(clean)}"],
         ["expert success, perturbed execution", f"{sum(r['success'] for r in noisy)}/{len(noisy)}"],
         ["kept episodes containing a re-grasp", d["episodes_with_retries"]],
-        ["mean episode length (s)", round(d["mean_ticks"] / 30, 1)],
+        ["mean length of a kept episode (s)", round(d["mean_ticks"] / 30, 1)],
     ]
     return _table(["", ""], rows)
 
