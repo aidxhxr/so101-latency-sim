@@ -65,3 +65,25 @@ def test_cells_only_expand_rtc_over_horizons():
 def test_wilson_interval_brackets_the_rate():
     lo, hi = wilson(50, 100)
     assert lo < 0.5 < hi and hi - lo < 0.2
+
+
+def test_merge_refuses_overlapping_runs(tmp_path):
+    import json
+
+    from so101_lsim.evaluate import merge
+
+    row = {
+        "strategy": "naive",
+        "delay": 0,
+        "horizon": None,
+        "seed": 1,
+        "success": True,
+        "ticks_to_success": 30,
+        "switch_jump_rad": 0.1,
+    }
+    for name, rows in [("a", [row]), ("b", [dict(row, strategy="sync")])]:
+        (tmp_path / f"{name}.json").write_text(json.dumps({"rows": rows, "config": {}}))
+    res = merge([str(tmp_path / "a.json"), str(tmp_path / "b.json")], str(tmp_path / "out.json"))
+    assert {r["strategy"] for r in res["summary"]} == {"naive", "sync"}
+    with pytest.raises(SystemExit):
+        merge([str(tmp_path / "a.json"), str(tmp_path / "a.json")], str(tmp_path / "out.json"))

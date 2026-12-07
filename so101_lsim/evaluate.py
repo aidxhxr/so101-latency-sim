@@ -210,9 +210,22 @@ def summarize(rows: list[dict]) -> list[dict]:
     return out
 
 
+def merge(paths: list[str], out: str) -> dict:
+    """Combine runs that split the grid between processes (each cell must come from one run)."""
+    parts = [json.loads(Path(f).read_text()) for f in paths]
+    rows = [r for part in parts for r in part["rows"]]
+    cells_seen = [(r["strategy"], r["delay"], r["horizon"], r["seed"]) for r in rows]
+    if len(cells_seen) != len(set(cells_seen)):
+        raise SystemExit("the runs overlap: the same cell and seed appear twice")
+    res = {"rows": rows, "summary": summarize(rows), "config": [part["config"] for part in parts]}
+    Path(out).write_text(json.dumps(res))
+    return res
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--checkpoint", required=True)
+    p.add_argument("--checkpoint")
+    p.add_argument("--merge", nargs="*", help="combine these result files into --out and exit")
     p.add_argument("--episodes", type=int, default=100)
     p.add_argument("--delays", type=int, nargs="*", default=[0, 1, 3, 6, 9, 12])
     p.add_argument("--replan", type=int, default=12)
@@ -229,6 +242,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--height", type=int, default=240)
     p.add_argument("--out", default="results/closed_loop.json")
     args = p.parse_args(argv)
+    if args.merge:
+        merge(args.merge, args.out)
+        return
+    if not args.checkpoint:
+        raise SystemExit("--checkpoint is required")
     if max(args.delays) > args.replan:
         raise SystemExit("delays must not exceed --replan (the old chunk must still be running when the next arrives)")
     res = run(args)
