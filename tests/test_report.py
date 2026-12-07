@@ -25,3 +25,13 @@ def test_tables_pair_episodes_by_seed(tmp_path):
     paired = paired_table(tmp_path)
     assert paired.splitlines()[2].startswith("| 3 | 2 vs 0 (p 0.500) | - |")
     assert "**75%** (30–95)" in success_table(tmp_path)
+
+
+def test_write_readme_fills_empty_and_filled_markers(tmp_path):
+    from so101_lsim.report import write_readme
+
+    readme = tmp_path / "README.md"
+    readme.write_text("a\n<!-- report:x -->\n<!-- /report:x -->\nb\n")
+    assert write_readme(readme, {"x": "| 1 |"}) == ["x"]
+    assert write_readme(readme, {"x": "| 2 |"}) == ["x"]
+    assert readme.read_text() == "a\n<!-- report:x -->\n| 2 |\n<!-- /report:x -->\nb\n"

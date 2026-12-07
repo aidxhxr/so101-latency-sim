@@ -28,7 +28,7 @@ def _table(header: list[str], rows: list[list]) -> str:
 
 def _grid(summary: list[dict], cell) -> str | None:
     delays = sorted({r["delay"] for r in summary})
-    header = ["strategy"] + [f"{d} ticks ({1000 * d / 30:.0f} ms)" for d in delays]
+    header = ["strategy"] + [f"{d} tick{'' if d == 1 else 's'} ({1000 * d / 30:.0f} ms)" for d in delays]
     rows = []
     for strategy, horizon in ORDER:
         by = {r["delay"]: r for r in summary if r["strategy"] == strategy and r["horizon"] == horizon}
@@ -170,9 +170,9 @@ SECTIONS = {
 def write_readme(readme: Path, tables: dict[str, str]) -> list[str]:
     text, done = readme.read_text(), []
     for name, table in tables.items():
-        pattern = re.compile(rf"(<!-- report:{name} -->\n).*?(\n<!-- /report:{name} -->)", re.S)
+        pattern = re.compile(rf"(<!-- report:{name} -->\n).*?(<!-- /report:{name} -->)", re.S)
         if pattern.search(text):
-            text = pattern.sub(lambda m, t=table: m.group(1) + t + m.group(2), text)
+            text = pattern.sub(lambda m, t=table: m.group(1) + t + "\n" + m.group(2), text)
             done.append(name)
     readme.write_text(text)
     return done
