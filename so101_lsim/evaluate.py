@@ -214,7 +214,7 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--episodes", type=int, default=100)
-    p.add_argument("--delays", type=int, nargs="*", default=[0, 3, 6, 9, 12])
+    p.add_argument("--delays", type=int, nargs="*", default=[0, 1, 3, 6, 9, 12])
     p.add_argument("--replan", type=int, default=12)
     p.add_argument(
         "--strategies",
