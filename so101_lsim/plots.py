@@ -125,17 +125,33 @@ def training(runs: Path, figs: Path) -> None:
     plt.close(fig)
 
 
+def cameras(figs: Path, seed: int = 1_000_000) -> None:
+    """The two policy cameras at the start of an evaluation episode."""
+    from PIL import Image
+
+    from so101_lsim.sim import PickPlaceSim
+
+    sim = PickPlaceSim()
+    sim.reset(seed)
+    im = sim.images()
+    gap = np.full((im["up"].shape[0], 6, 3), 255, np.uint8)
+    Image.fromarray(np.concatenate([im["up"], gap, im["side"]], axis=1)).save(figs / "cameras.png")
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results", default="results")
     p.add_argument("--run", default="results/train", help="directory with train_log.jsonl")
     p.add_argument("--figs", default="docs/figures")
+    p.add_argument("--cameras", action="store_true", help="also render the camera views")
     a = p.parse_args(argv)
     figs = Path(a.figs)
     figs.mkdir(parents=True, exist_ok=True)
     style()
     success(Path(a.results), figs)
     training(Path(a.run), figs)
+    if a.cameras:
+        cameras(figs)
     print(f"figures in {figs}")
 
 
