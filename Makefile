@@ -17,7 +17,7 @@ lint:
 record:      # ~10 min: scripted demonstrations into a LeRobotDataset
 	$(PY) -m so101_lsim.record --episodes $(EPISODES)
 
-train:       # ~1.5 h on an RTX 5090
+train:       # ~65 min on an RTX 5090
 	$(PY) -m so101_lsim.train --out outputs/smolvla_sim
 
 evaluate:    # closed-loop success for every strategy and delay, seven processes on one GPU
