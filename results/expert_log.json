@@ -1,0 +1,2228 @@
+{
+ "attempted": 317,
+ "kept": 300,
+ "expert_success_rate": 0.9464,
+ "episodes_with_retries": 19,
+ "mean_ticks": 218.9,
+ "log": [
+  {
+   "seed": 0,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 265
+  },
+  {
+   "seed": 1,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 2,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 213
+  },
+  {
+   "seed": 3,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 216
+  },
+  {
+   "seed": 4,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 156
+  },
+  {
+   "seed": 5,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 169
+  },
+  {
+   "seed": 6,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 176
+  },
+  {
+   "seed": 7,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 319
+  },
+  {
+   "seed": 8,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 9,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 10,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 11,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 12,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 285
+  },
+  {
+   "seed": 13,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 166
+  },
+  {
+   "seed": 14,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 15,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 183
+  },
+  {
+   "seed": 16,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 202
+  },
+  {
+   "seed": 17,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 18,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 232
+  },
+  {
+   "seed": 19,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 186
+  },
+  {
+   "seed": 20,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 418
+  },
+  {
+   "seed": 21,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 163
+  },
+  {
+   "seed": 22,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 217
+  },
+  {
+   "seed": 23,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 409
+  },
+  {
+   "seed": 24,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 25,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 26,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 27,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 180
+  },
+  {
+   "seed": 28,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 29,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 229
+  },
+  {
+   "seed": 30,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 201
+  },
+  {
+   "seed": 31,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 32,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 225
+  },
+  {
+   "seed": 33,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 195
+  },
+  {
+   "seed": 34,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 296
+  },
+  {
+   "seed": 35,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 238
+  },
+  {
+   "seed": 36,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 235
+  },
+  {
+   "seed": 37,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 173
+  },
+  {
+   "seed": 38,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 228
+  },
+  {
+   "seed": 39,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 547
+  },
+  {
+   "seed": 40,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 161
+  },
+  {
+   "seed": 41,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 42,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 43,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 44,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 239
+  },
+  {
+   "seed": 45,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 190
+  },
+  {
+   "seed": 46,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 47,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 563
+  },
+  {
+   "seed": 48,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 206
+  },
+  {
+   "seed": 49,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 319
+  },
+  {
+   "seed": 50,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 51,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 177
+  },
+  {
+   "seed": 52,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 53,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 253
+  },
+  {
+   "seed": 54,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 55,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 192
+  },
+  {
+   "seed": 56,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 169
+  },
+  {
+   "seed": 57,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 255
+  },
+  {
+   "seed": 58,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 59,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 225
+  },
+  {
+   "seed": 60,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 61,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 244
+  },
+  {
+   "seed": 62,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 63,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 187
+  },
+  {
+   "seed": 64,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 172
+  },
+  {
+   "seed": 65,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 213
+  },
+  {
+   "seed": 66,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 67,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 202
+  },
+  {
+   "seed": 68,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 206
+  },
+  {
+   "seed": 69,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 70,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 208
+  },
+  {
+   "seed": 71,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 198
+  },
+  {
+   "seed": 72,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 170
+  },
+  {
+   "seed": 73,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 74,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 199
+  },
+  {
+   "seed": 75,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 293
+  },
+  {
+   "seed": 76,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 195
+  },
+  {
+   "seed": 77,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 161
+  },
+  {
+   "seed": 78,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 301
+  },
+  {
+   "seed": 79,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 168
+  },
+  {
+   "seed": 80,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 213
+  },
+  {
+   "seed": 81,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 184
+  },
+  {
+   "seed": 82,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 174
+  },
+  {
+   "seed": 83,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 257
+  },
+  {
+   "seed": 84,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 169
+  },
+  {
+   "seed": 85,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 243
+  },
+  {
+   "seed": 86,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 396
+  },
+  {
+   "seed": 87,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 88,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 216
+  },
+  {
+   "seed": 89,
+   "noisy": true,
+   "success": true,
+   "retries": 2,
+   "ticks": 315
+  },
+  {
+   "seed": 90,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 217
+  },
+  {
+   "seed": 91,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 229
+  },
+  {
+   "seed": 92,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 93,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 175
+  },
+  {
+   "seed": 94,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 311
+  },
+  {
+   "seed": 95,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 210
+  },
+  {
+   "seed": 96,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 261
+  },
+  {
+   "seed": 97,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 188
+  },
+  {
+   "seed": 98,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 161
+  },
+  {
+   "seed": 99,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 205
+  },
+  {
+   "seed": 100,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 190
+  },
+  {
+   "seed": 101,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 102,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 220
+  },
+  {
+   "seed": 103,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 219
+  },
+  {
+   "seed": 104,
+   "noisy": true,
+   "success": false,
+   "retries": 2,
+   "ticks": 600
+  },
+  {
+   "seed": 105,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 106,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 159
+  },
+  {
+   "seed": 107,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 317
+  },
+  {
+   "seed": 108,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 196
+  },
+  {
+   "seed": 109,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 194
+  },
+  {
+   "seed": 110,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 189
+  },
+  {
+   "seed": 111,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 251
+  },
+  {
+   "seed": 112,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 199
+  },
+  {
+   "seed": 113,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 114,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 200
+  },
+  {
+   "seed": 115,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 116,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 220
+  },
+  {
+   "seed": 117,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 161
+  },
+  {
+   "seed": 118,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 177
+  },
+  {
+   "seed": 119,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 149
+  },
+  {
+   "seed": 120,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 231
+  },
+  {
+   "seed": 121,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 183
+  },
+  {
+   "seed": 122,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 160
+  },
+  {
+   "seed": 123,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 233
+  },
+  {
+   "seed": 124,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 190
+  },
+  {
+   "seed": 125,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 126,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 270
+  },
+  {
+   "seed": 127,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 274
+  },
+  {
+   "seed": 128,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 129,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 130,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 131,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 188
+  },
+  {
+   "seed": 132,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 248
+  },
+  {
+   "seed": 133,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 186
+  },
+  {
+   "seed": 134,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 173
+  },
+  {
+   "seed": 135,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 136,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 218
+  },
+  {
+   "seed": 137,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 166
+  },
+  {
+   "seed": 138,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 139,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 140,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 168
+  },
+  {
+   "seed": 141,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 190
+  },
+  {
+   "seed": 142,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 233
+  },
+  {
+   "seed": 143,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 192
+  },
+  {
+   "seed": 144,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 145,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 203
+  },
+  {
+   "seed": 146,
+   "noisy": true,
+   "success": false,
+   "retries": 3,
+   "ticks": 600
+  },
+  {
+   "seed": 147,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 188
+  },
+  {
+   "seed": 148,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 195
+  },
+  {
+   "seed": 149,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 292
+  },
+  {
+   "seed": 150,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 211
+  },
+  {
+   "seed": 151,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 226
+  },
+  {
+   "seed": 152,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 213
+  },
+  {
+   "seed": 153,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 186
+  },
+  {
+   "seed": 154,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 235
+  },
+  {
+   "seed": 155,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 236
+  },
+  {
+   "seed": 156,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 294
+  },
+  {
+   "seed": 157,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 237
+  },
+  {
+   "seed": 158,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 192
+  },
+  {
+   "seed": 159,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 160,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 161,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 178
+  },
+  {
+   "seed": 162,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 242
+  },
+  {
+   "seed": 163,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 166
+  },
+  {
+   "seed": 164,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 222
+  },
+  {
+   "seed": 165,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 235
+  },
+  {
+   "seed": 166,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 165
+  },
+  {
+   "seed": 167,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 268
+  },
+  {
+   "seed": 168,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 169,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 242
+  },
+  {
+   "seed": 170,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 221
+  },
+  {
+   "seed": 171,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 172,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 234
+  },
+  {
+   "seed": 173,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 174,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 189
+  },
+  {
+   "seed": 175,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 176,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 162
+  },
+  {
+   "seed": 177,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 222
+  },
+  {
+   "seed": 178,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 239
+  },
+  {
+   "seed": 179,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 184
+  },
+  {
+   "seed": 180,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 486
+  },
+  {
+   "seed": 181,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 166
+  },
+  {
+   "seed": 182,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 289
+  },
+  {
+   "seed": 183,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 160
+  },
+  {
+   "seed": 184,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 228
+  },
+  {
+   "seed": 185,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 233
+  },
+  {
+   "seed": 186,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 187,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 190
+  },
+  {
+   "seed": 188,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 239
+  },
+  {
+   "seed": 189,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 200
+  },
+  {
+   "seed": 190,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 191,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 313
+  },
+  {
+   "seed": 192,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 193,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 194,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 165
+  },
+  {
+   "seed": 195,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 243
+  },
+  {
+   "seed": 196,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 208
+  },
+  {
+   "seed": 197,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 155
+  },
+  {
+   "seed": 198,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 238
+  },
+  {
+   "seed": 199,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 174
+  },
+  {
+   "seed": 200,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 175
+  },
+  {
+   "seed": 201,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 202,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 219
+  },
+  {
+   "seed": 203,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 172
+  },
+  {
+   "seed": 204,
+   "noisy": true,
+   "success": true,
+   "retries": 2,
+   "ticks": 600
+  },
+  {
+   "seed": 205,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 156
+  },
+  {
+   "seed": 206,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 195
+  },
+  {
+   "seed": 207,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 194
+  },
+  {
+   "seed": 208,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 188
+  },
+  {
+   "seed": 209,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 283
+  },
+  {
+   "seed": 210,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 180
+  },
+  {
+   "seed": 211,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 260
+  },
+  {
+   "seed": 212,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 213,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 168
+  },
+  {
+   "seed": 214,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 229
+  },
+  {
+   "seed": 215,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 177
+  },
+  {
+   "seed": 216,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 217,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 220
+  },
+  {
+   "seed": 218,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 163
+  },
+  {
+   "seed": 219,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 205
+  },
+  {
+   "seed": 220,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 198
+  },
+  {
+   "seed": 221,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 189
+  },
+  {
+   "seed": 222,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 315
+  },
+  {
+   "seed": 223,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 180
+  },
+  {
+   "seed": 224,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 287
+  },
+  {
+   "seed": 225,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 226,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 175
+  },
+  {
+   "seed": 227,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 230
+  },
+  {
+   "seed": 228,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 206
+  },
+  {
+   "seed": 229,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 167
+  },
+  {
+   "seed": 230,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 283
+  },
+  {
+   "seed": 231,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 180
+  },
+  {
+   "seed": 232,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 183
+  },
+  {
+   "seed": 233,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 246
+  },
+  {
+   "seed": 234,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 160
+  },
+  {
+   "seed": 235,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 183
+  },
+  {
+   "seed": 236,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 189
+  },
+  {
+   "seed": 237,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 215
+  },
+  {
+   "seed": 238,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 208
+  },
+  {
+   "seed": 239,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 216
+  },
+  {
+   "seed": 240,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 326
+  },
+  {
+   "seed": 241,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 225
+  },
+  {
+   "seed": 242,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 228
+  },
+  {
+   "seed": 243,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 244,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 217
+  },
+  {
+   "seed": 245,
+   "noisy": true,
+   "success": true,
+   "retries": 2,
+   "ticks": 313
+  },
+  {
+   "seed": 246,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 592
+  },
+  {
+   "seed": 247,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 248,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 206
+  },
+  {
+   "seed": 249,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 165
+  },
+  {
+   "seed": 250,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 227
+  },
+  {
+   "seed": 251,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 192
+  },
+  {
+   "seed": 252,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 178
+  },
+  {
+   "seed": 253,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 216
+  },
+  {
+   "seed": 254,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 206
+  },
+  {
+   "seed": 255,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 256,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 222
+  },
+  {
+   "seed": 257,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 183
+  },
+  {
+   "seed": 258,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 259,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 214
+  },
+  {
+   "seed": 260,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 173
+  },
+  {
+   "seed": 261,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 216
+  },
+  {
+   "seed": 262,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 174
+  },
+  {
+   "seed": 263,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 209
+  },
+  {
+   "seed": 264,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 230
+  },
+  {
+   "seed": 265,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 219
+  },
+  {
+   "seed": 266,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 262
+  },
+  {
+   "seed": 267,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 209
+  },
+  {
+   "seed": 268,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 158
+  },
+  {
+   "seed": 269,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 293
+  },
+  {
+   "seed": 270,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 192
+  },
+  {
+   "seed": 271,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 279
+  },
+  {
+   "seed": 272,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 254
+  },
+  {
+   "seed": 273,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 212
+  },
+  {
+   "seed": 274,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 275,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 155
+  },
+  {
+   "seed": 276,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 202
+  },
+  {
+   "seed": 277,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 191
+  },
+  {
+   "seed": 278,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 207
+  },
+  {
+   "seed": 279,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 212
+  },
+  {
+   "seed": 280,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 161
+  },
+  {
+   "seed": 281,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 282,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 218
+  },
+  {
+   "seed": 283,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 164
+  },
+  {
+   "seed": 284,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 285,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 401
+  },
+  {
+   "seed": 286,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 193
+  },
+  {
+   "seed": 287,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 288,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 180
+  },
+  {
+   "seed": 289,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 171
+  },
+  {
+   "seed": 290,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 201
+  },
+  {
+   "seed": 291,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 199
+  },
+  {
+   "seed": 292,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 186
+  },
+  {
+   "seed": 293,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 294,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 179
+  },
+  {
+   "seed": 295,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 316
+  },
+  {
+   "seed": 296,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 297,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 234
+  },
+  {
+   "seed": 298,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 217
+  },
+  {
+   "seed": 299,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 182
+  },
+  {
+   "seed": 300,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 195
+  },
+  {
+   "seed": 301,
+   "noisy": true,
+   "success": false,
+   "retries": 0,
+   "ticks": 600
+  },
+  {
+   "seed": 302,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 186
+  },
+  {
+   "seed": 303,
+   "noisy": true,
+   "success": true,
+   "retries": 1,
+   "ticks": 379
+  },
+  {
+   "seed": 304,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 185
+  },
+  {
+   "seed": 305,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 181
+  },
+  {
+   "seed": 306,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 234
+  },
+  {
+   "seed": 307,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 204
+  },
+  {
+   "seed": 308,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 309,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 208
+  },
+  {
+   "seed": 310,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 207
+  },
+  {
+   "seed": 311,
+   "noisy": true,
+   "success": false,
+   "retries": 1,
+   "ticks": 600
+  },
+  {
+   "seed": 312,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 211
+  },
+  {
+   "seed": 313,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 232
+  },
+  {
+   "seed": 314,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 441
+  },
+  {
+   "seed": 315,
+   "noisy": false,
+   "success": true,
+   "retries": 0,
+   "ticks": 197
+  },
+  {
+   "seed": 316,
+   "noisy": true,
+   "success": true,
+   "retries": 0,
+   "ticks": 232
+  }
+ ]
+}
