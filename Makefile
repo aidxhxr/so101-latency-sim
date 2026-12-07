@@ -20,8 +20,8 @@ record:      # ~10 min: scripted demonstrations into a LeRobotDataset
 train:       # ~1.5 h on an RTX 5090
 	$(PY) -m so101_lsim.train --out outputs/smolvla_sim
 
-evaluate:    # closed-loop success for every strategy and delay
-	$(PY) -m so101_lsim.evaluate --checkpoint $(CKPT)
+evaluate:    # closed-loop success for every strategy and delay, seven processes on one GPU
+	PY=$(PY) scripts/evaluate_parallel.sh $(CKPT)
 
 plot:
 	$(PY) -m so101_lsim.plots
