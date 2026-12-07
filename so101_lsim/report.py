@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 
@@ -84,7 +85,54 @@ def dataset_table(results: Path) -> str | None:
     return _table(["", ""], rows)
 
 
-SECTIONS = {"success": success_table, "time": time_table, "jump": jump_table, "dataset": dataset_table}
+def mcnemar_p(b: int, c: int) -> float:
+    """Exact two-sided McNemar test: b and c are the two kinds of discordant pairs."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
+    return min(1.0, 2 * tail)
+
+
+PAIRS = [
+    (("rtc-id", "10"), ("naive", None)),
+    (("rtc-vjp", "10"), ("naive", None)),
+    (("rtc-vjp", "10"), ("rtc-id", "10")),
+    (("naive", None), ("sync50", None)),
+]
+
+
+def paired_table(results: Path) -> str | None:
+    """Same seeds in every cell, so strategies can be compared episode by episode."""
+    path = results / "closed_loop.json"
+    if not path.exists():
+        return None
+    rows = json.loads(path.read_text())["rows"]
+    by = {}
+    for r in rows:
+        by.setdefault((r["strategy"], r["horizon"], r["delay"]), {})[r["seed"]] = r["success"]
+    out = []
+    for d in sorted({r["delay"] for r in rows}):
+        for a, b in PAIRS:
+            ra, rb = by.get((*a, d)), by.get((*b, d))
+            if not ra or not rb:
+                continue
+            seeds = sorted(set(ra) & set(rb))
+            only_a = sum(ra[s] and not rb[s] for s in seeds)
+            only_b = sum(rb[s] and not ra[s] for s in seeds)
+            out.append([d, f"{label(*a)} vs {label(*b)}", only_a, only_b, f"{mcnemar_p(only_a, only_b):.3f}"])
+    header = ["delay (ticks)", "A vs B", "A succeeds, B fails", "B succeeds, A fails", "McNemar p"]
+    return _table(header, out) if out else None
+
+
+SECTIONS = {
+    "success": success_table,
+    "time": time_table,
+    "jump": jump_table,
+    "paired": paired_table,
+    "dataset": dataset_table,
+}
 
 
 def write_readme(readme: Path, tables: dict[str, str]) -> list[str]:
