@@ -50,6 +50,17 @@ def test_sync_holds_the_arm_while_waiting(sim):
     assert c[9] == pytest.approx(1.0) and trace["switches"] == [9]
 
 
+@pytest.mark.parametrize("delay,replan", [(9, 50), (3, 12), (0, 12)])
+def test_sync_stops_at_the_tick_limit_like_async(sim, delay, replan):
+    for run in (
+        lambda tr: run_sync(sim, Counter(), 1_000_000, delay, replan, max_ticks=37, trace=tr),
+        lambda tr: run_async(sim, Counter(), 1_000_000, delay, 12, 37, None, None, trace=tr),
+    ):
+        trace = {}
+        run(trace)
+        assert len(trace["commands"]) == 37
+
+
 def test_cells_only_expand_rtc_over_horizons():
     out = cells(["sync", "rtc-id"], [0, 3], [None, 10])
     assert out == [

@@ -108,23 +108,31 @@ def _finish(sim, cmds, switches, t_success) -> dict:
 def run_sync(sim, policy, seed, delay, replan, max_ticks, trace: dict | None = None) -> dict:
     sim.reset(seed)
     hold = sim.joints()
-    cmds, switches, k, t, t_success = [], [], 0, 0, None
-    while t < max_ticks and t_success is None:
+    cmds, switches, k, t_success = [], [], 0, None
+
+    def tick(action) -> bool:
+        """One control tick; True once the episode is over (success or the tick limit)."""
+        nonlocal t_success
+        sim.step(action)
+        cmds.append(action)
+        if sim.success():
+            t_success = len(cmds)
+        return t_success is not None or len(cmds) >= max_ticks
+
+    done = False
+    while not done:
         chunk, _ = policy(observe(sim), seed, k)
         k += 1
         for _ in range(delay):  # the arm waits for the policy
-            sim.step(hold)
-            cmds.append(hold)
-            t += 1
+            if done := tick(hold):
+                break
+        if done:
+            break
         if k > 1:
-            switches.append(t)
+            switches.append(len(cmds))
         for i in range(replan):
-            sim.step(chunk[i])
             hold = chunk[i]
-            cmds.append(hold)
-            t += 1
-            if sim.success():
-                t_success = t
+            if done := tick(hold):
                 break
     if trace is not None:
         trace.update(commands=np.array(cmds), switches=switches)
