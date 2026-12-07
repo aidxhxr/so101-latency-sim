@@ -48,35 +48,43 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 class Policy:
-    """The three engine variants for one checkpoint, sharing the loaded weights."""
+    """The engine variants for one checkpoint, each built (and compiled) the first time it is used."""
+
+    CONFIGS = {
+        None: {"compile": True},
+        "identity": {"compile": True, "guidance": "identity"},
+        "vjp": {"guidance": "vjp"},
+    }
 
     def __init__(self, checkpoint: str, steps: int | None = None):
-        from smolvla_rt.engine import EngineConfig
-        from smolvla_rt.load import build_engine, load_policy
+        from smolvla_rt.load import load_policy
 
-        policy, pre, post = load_policy(checkpoint)
-        self.cams = [k.removeprefix("observation.images.") for k in policy.config.image_features]
+        self.loaded = load_policy(checkpoint)
+        self.steps = steps
+        self.cams = [k.removeprefix("observation.images.") for k in self.loaded[0].config.image_features]
         if sorted(self.cams) != sorted(CAMERAS):
             raise ValueError(f"checkpoint cameras {self.cams} do not match the scene's {CAMERAS}")
-        self.engines = {
-            None: build_engine(policy, pre, post, TASK, EngineConfig(num_steps=steps, compile=True)),
-            "identity": build_engine(
-                policy, pre, post, TASK, EngineConfig(num_steps=steps, compile=True, guidance="identity")
-            ),
-            "vjp": build_engine(policy, pre, post, TASK, EngineConfig(num_steps=steps, guidance="vjp")),
-        }
-        self.plain = self.engines[None]
+        self.engines = {}
         self.gen = torch.Generator(device="cuda")
 
+    def engine(self, guidance):
+        if guidance not in self.engines:
+            from smolvla_rt.engine import EngineConfig
+            from smolvla_rt.load import build_engine
+
+            cfg = EngineConfig(num_steps=self.steps, **self.CONFIGS[guidance])
+            self.engines[guidance] = build_engine(*self.loaded, TASK, cfg)
+        return self.engines[guidance]
+
     def __call__(self, obs, seed: int, k: int, guidance=None, prev=None, delay=0, end=None):
+        engine = self.engine(guidance)
         images = torch.stack([torch.from_numpy(obs["images"][c]).permute(2, 0, 1) for c in self.cams])
         state = torch.from_numpy(obs["state"]).float()
         self.gen.manual_seed(seed * 1009 + k)
-        noise = torch.randn(1, CHUNK, self.plain.max_action_dim, device="cuda", generator=self.gen)
-        engine = self.engines[guidance]
+        noise = torch.randn(1, CHUNK, engine.max_action_dim, device="cuda", generator=self.gen)
         kw = {} if guidance is None else {"prev": prev, "delay": delay, "end": end}
         raw = engine(images, state, noise, **kw).float().clone()
-        return raw.cpu().numpy(), self.plain.normalize_actions(raw)
+        return raw.cpu().numpy(), engine.normalize_actions(raw)
 
 
 def observe(sim: PickPlaceSim) -> dict:
