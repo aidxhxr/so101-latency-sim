@@ -79,25 +79,28 @@ def success(results: Path, figs: Path) -> None:
             [("rtc-id", "10"), ("rtc-id", "leftover"), ("rtc-vjp", "10"), ("rtc-vjp", "leftover")],
         ),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0), sharey=True)
+    delays = sorted({r["delay"] for r in summary})
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True)
     for ax, (title, series) in zip(axes, panels, strict=True):
-        for strategy, horizon in series:
+        for i, (strategy, horizon) in enumerate(series):
             rows = _series(summary, strategy, horizon)
             if not rows:
                 continue
-            x = np.array([r["delay"] * TICK_MS for r in rows])
+            dodge = (i - (len(series) - 1) / 2) * 5  # ms, so the intervals do not sit on top of each other
+            x = np.array([r["delay"] * TICK_MS for r in rows]) + dodge
             y = np.array([100 * r["success_rate"] for r in rows])
-            lo = np.array([100 * r["wilson95"][0] for r in rows])
-            hi = np.array([100 * r["wilson95"][1] for r in rows])
-            ls = (0, (4, 3)) if horizon == "leftover" else "-"
+            lo = y - np.array([100 * r["wilson95"][0] for r in rows])
+            hi = np.array([100 * r["wilson95"][1] for r in rows]) - y
+            ls = (0, (3, 2)) if horizon == "leftover" else "-"
             c = COLORS[strategy]
-            ax.fill_between(x, lo, hi, color=c, alpha=0.12, lw=0)
-            ax.plot(x, y, color=c, lw=2, ls=ls, marker="o", ms=6, mec="white", mew=1.5, label=label(strategy, horizon))
+            ax.errorbar(x, y, yerr=[lo, hi], fmt="none", ecolor=c, elinewidth=1.2, alpha=0.45, capsize=0)
+            ax.plot(x, y, color=c, lw=2, ls=ls, marker="o", ms=6, mec="white", mew=1.2, label=label(strategy, horizon))
         ax.set_title(title)
+        ax.set_xticks([d * TICK_MS for d in delays], [f"{d * TICK_MS:.0f}" for d in delays])
         ax.set_xlabel("inference delay (ms; 30 Hz control, one tick = 33 ms)")
-        ax.set_ylim(0, 104)
-        ax.legend(fontsize=8, loc="lower left")
-    axes[0].set_ylabel("closed-loop success (%), 95% Wilson band")
+        ax.set_ylim(0, 100)
+        ax.legend(fontsize=8, loc="lower left", handlelength=3.2)
+    axes[0].set_ylabel("closed-loop success (%), 95% Wilson interval")
     fig.tight_layout(w_pad=2)
     fig.savefig(figs / "success_vs_delay.png")
     plt.close(fig)
